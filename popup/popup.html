@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    /* 팝업 전체 너비를 650px로 시원하게 확장 */
+    body { 
+      width: 650px; 
+      padding: 20px; 
+      font-family: 'Segoe UI', system-ui, sans-serif; 
+      background-color: #f4f7f9; 
+      margin: 0; 
+      box-sizing: border-box;
+    }
+    h3 { 
+      color: #007bc0; 
+      border-bottom: 2px solid #007bc0; 
+      padding-bottom: 10px; 
+      margin-top: 0; 
+      margin-bottom: 16px; 
+      font-size: 18px; 
+    }
+    
+    .info-box { 
+      background: white; 
+      padding: 12px; 
+      border-radius: 6px; 
+      margin-bottom: 16px; 
+      font-size: 14px; 
+      border-left: 5px solid #007bc0; 
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+      line-height: 1.5;
+    }
+    
+    /* 제어 행 레이아웃 */
+    .control-row { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      background: white; 
+      padding: 12px 16px; 
+      border-radius: 6px; 
+      margin-bottom: 10px; 
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+    }
+    .control-label { font-size: 14px; font-weight: 600; color: #333; }
+    .control-desc { font-size: 12px; color: #666; margin-top: 2px; }
+    
+    /* 토글 스위치 */
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .3s; border-radius: 22px; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+    input:checked + .slider { background-color: #007bc0; }
+    input:checked + .slider:before { transform: translateX(18px); }
+    
+    /* 버튼 셋 */
+    .btn-group { display: flex; gap: 10px; margin-top: 16px; margin-bottom: 16px; }
+    .btn { 
+      flex: 1; 
+      padding: 12px; 
+      border: none; 
+      border-radius: 6px; 
+      font-size: 14px; 
+      font-weight: bold; 
+      cursor: pointer; 
+      transition: background 0.2s; 
+    }
+    .btn-primary { background-color: #007bc0; color: white; }
+    .btn-primary:hover { background-color: #005684; }
+    .btn-success { background-color: #28a745; color: white; display: none; }
+    .btn-success:hover { background-color: #1e7e34; }
+    
+    /* 결과 리스트 가시성 개선 */
+    #resultList { 
+      max-height: 400px; 
+      overflow-y: auto; 
+      border: 1px solid #e2e8f0; 
+      background: white; 
+      border-radius: 6px; 
+      padding: 10px; 
+    }
+    .section-title { 
+      display: block; 
+      font-weight: bold; 
+      font-size: 13px; 
+      color: #4a5568; 
+      background: #edf2f7; 
+      padding: 6px 10px; 
+      border-radius: 4px; 
+      margin-top: 12px; 
+      margin-bottom: 6px; 
+    }
+    .section-title:first-child { margin-top: 0; }
+    
+    .item { 
+      padding: 10px; 
+      margin-bottom: 6px; 
+      background: #fff; 
+      border: 1px solid #edf2f7; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-size: 13px; 
+      line-height: 1.4;
+      transition: border-color 0.15s;
+    }
+    .item:hover { border-color: #007bc0; background-color: #f8fafc; }
+    
+    .badge { padding: 3px 6px; border-radius: 4px; font-size: 11px; color: white; margin-right: 6px; font-weight: bold; display: inline-block; }
+    .bg-red { background-color: #dc3545; }
+    .bg-orange { background-color: #fd7e14; }
+    .bg-blue { background-color: #0d6efd; }
+    
+    /* 가로 스크롤을 없애고 코드가 시원하게 보이도록 자동 줄바꿈 처리 */
+    .code-view { 
+      margin-top: 8px; 
+      padding: 8px 12px; 
+      background: #1e1e1e; 
+      color: #9cdcfe; 
+      font-family: 'Consolas', monospace; 
+      font-size: 12px; 
+      border-radius: 4px; 
+      white-space: pre-wrap; 
+      word-break: break-all; 
+      max-height: 150px; 
+      overflow-y: auto; 
+    }
+
+    /* 하단 저작권 문구 스타일 추가 */
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <h3>Web Accessibility 2.2 Diagnostic Tool</h3>
+  
+  <div id="pageTitleBox" class="info-box">
+    <strong>Viewport:</strong> <span id="vpInfo">-</span><br>
+    <strong>Title:</strong> <span id="titleInfo">-</span>
+  </div>
+
+  <div class="control-row">
+    <div>
+      <div class="control-label">📏 Touch Target Visualizer</div>
+      <div class="control-desc">Focusable 요소 중심에 24x24px 원 표시</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="targetSizeToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="control-row">
+    <div>
+      <div class="control-label">🔤 Text Spacing</div>
+      <div class="control-desc">자간(0.12em), 행간(1.5em), 단어간격(0.16em) 스타일 강제 주입</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="textSpacingToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="btn-group">
+    <button id="runAuditBtn" class="btn btn-primary">🔍 웹 접근성 진단 스캔 시작</button>
+    <button id="exportReportBtn" class="btn btn-success">📋 보고서 새 창 출력</button>
+  </div>
+
+  <div id="resultList">
+    <div style="text-align: center; color: #999; padding: 20px 0; font-size: 13px;">스캔 시작 버튼을 누르면 진단 결과가 여기에 표시됩니다.</div>
+  </div>
+
+  <footer>
+    Copyright 2026. <strong>yeonrch1ve</strong> All rights reserved.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

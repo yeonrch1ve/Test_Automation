@@ -1,0 +1,7 @@
+# OS 파생 파일
+.DS_Store
+Thumbs.db
+
+# 로컬 개발/임시 파일
+*.log
+*.tmp
