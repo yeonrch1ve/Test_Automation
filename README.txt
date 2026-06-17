@@ -13,4 +13,4 @@
 
 1. 본 레포지토리를 클론하거나 Zip 파일로 다운로드 후 압축을 해제합니다.
    ```bash
-   git clone [https://github.com/yeonrch1v3/Test_Automation.git](https://github.com/yeonrch1v3/Test_Automation.git)
+   git clone [https://github.com/yeonrch1ve/Test_Automation.git](https://github.com/yeonrch1ve/Test_Automation.git)
